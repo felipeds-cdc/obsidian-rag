@@ -1,2 +1,6 @@
+fastapi
+pydantic
+uvicorn[standard]
+gpt4all
 torch
 transformers

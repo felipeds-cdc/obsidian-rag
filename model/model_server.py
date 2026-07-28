@@ -50,3 +50,9 @@ def generate(req: GenRequest):
             raise HTTPException(status_code=500, detail=str(e))
     else:
         raise HTTPException(status_code=501, detail=f"Backend {MODEL_BACKEND} not implemented. See model README.")
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=8001)

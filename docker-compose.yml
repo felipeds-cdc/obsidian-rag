@@ -41,6 +41,7 @@ services:
       - BATCH_SIZE=32
       - OMP_NUM_THREADS=1
       - MKL_NUM_THREADS=1
+      - HF_TOKEN=${HF_TOKEN}
     volumes:
       - ./vault:/vault:ro
       - ./data/vectorstore:/data/vectorstore
@@ -56,16 +57,14 @@ services:
       dockerfile: Dockerfile
     image: obsi-rag_model:latest
     container_name: obsi-rag_model
-    env_file:
-      - ../docker/.env.example
     environment:
       - MODEL_PATH=/data/models
       - MODEL_BACKEND=gpt4all
       - OMP_NUM_THREADS=1
       - MKL_NUM_THREADS=1
     volumes:
-      - ../data/models:/data/models:ro
-      - ../data/logs:/logs
+      - ./data/models:/data/models:ro
+      - ./data/logs:/logs
     networks:
       - obsi_net
     ports:
